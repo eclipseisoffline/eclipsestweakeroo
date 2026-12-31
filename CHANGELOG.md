@@ -1,1 +1,1 @@
-- Fix a crash occurring in some system locales (#20).
+- Update to 26.4.

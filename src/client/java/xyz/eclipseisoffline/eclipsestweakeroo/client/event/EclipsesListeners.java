@@ -111,7 +111,7 @@ public class EclipsesListeners implements ClientLifecycleEvents.ClientStarted,
                         backButton.getX() - (backButton.getWidth() - originalWidth) / 2);
             }
 
-            ScreenEvents.afterExtract(screen).register(((_, _, _, _, _) -> {
+            ScreenEvents.afterExtract(screen).register(((_, _) -> {
                 long passed = System.currentTimeMillis() - disconnectedTime;
                 int wait = EclipsesGenericConfig.RECONNECT_TIME.getIntegerValue();
                 if (passed > wait) {

@@ -16,8 +16,8 @@ import xyz.eclipseisoffline.eclipsestweakeroo.client.util.ToggleManager;
 @Mixin(targets = "net.minecraft.world.inventory.ArmorSlot")
 public abstract class ArmorSlotMixin extends Slot {
 
-    public ArmorSlotMixin(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+    public ArmorSlotMixin(Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y, section);
     }
 
     @Inject(method = "mayPlace", at = @At("HEAD"), cancellable = true)

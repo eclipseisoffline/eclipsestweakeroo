@@ -12,7 +12,6 @@ import net.minecraft.network.TickablePacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.world.entity.Entity;
@@ -49,13 +48,6 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
             if (entity.equals(Minecraft.getInstance().player)) {
                 callbackInfo.cancel();
             }
-        }
-    }
-
-    @Inject(method = "handleExplosion", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ClientboundExplodePacket;playerKnockback()Ljava/util/Optional;"), cancellable = true)
-    public void cancelPlayerVelocitySet(ClientboundExplodePacket packet, CallbackInfo callbackInfo) {
-        if (ToggleManager.enabled(EclipsesDisableConfig.DISABLE_KNOCKBACK) && EclipsesGenericConfig.DISABLE_EXPLOSION_KNOCKBACK.getBooleanValue()) {
-            callbackInfo.cancel();
         }
     }
 

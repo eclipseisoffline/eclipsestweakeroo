@@ -2,7 +2,7 @@ import me.modmuss50.mpp.ReleaseType
 
 plugins {
     id "me.modmuss50.mod-publish-plugin" version "2.0.0"
-    id "net.fabricmc.fabric-loom" version "1.18-SNAPSHOT"
+    id "net.fabricmc.fabric-loom" version "1.20-SNAPSHOT"
     id "maven-publish"
 }
 
@@ -43,14 +43,14 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${project.loader_version}")
     implementation("net.fabricmc.fabric-api:fabric-api:${project.fabric_version}")
 
-    implementation("maven.modrinth:GcWjdA9I:JX9bESec")
-    compileOnly("maven.modrinth:t5wuYk45:fWxKATn6")
+    implementation("maven.modrinth:GcWjdA9I:2j9AnLrn") // MaLiLib
+    compileOnly("maven.modrinth:t5wuYk45:6ZYCvYJV") // Tweakeroo
     compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
 
     // Used during testing
     runtimeOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
     // Comment me to test without Tweakeroo
-    runtimeOnly("maven.modrinth:t5wuYk45:fWxKATn6")
+    runtimeOnly("maven.modrinth:t5wuYk45:6ZYCvYJV")
 }
 
 loom {

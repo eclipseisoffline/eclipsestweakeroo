@@ -19,7 +19,7 @@ public abstract class KeyboardHandlerMixin {
     public void alternativeControlModifier(long handle, int action, KeyEvent event, CallbackInfo callbackInfo,
                                            @Local(argsOnly = true, name = "event") LocalRef<KeyEvent> eventRef) {
         if (Minecraft.getInstance().hasControlDown() && EclipsesFixesConfig.ALTERNATIVE_CONTROL_FIX.getBooleanValue()) {
-            eventRef.set(new KeyEvent(event.key(), event.keycode(), event.modifiers() | InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER));
+            eventRef.set(new KeyEvent(event.key(), event.keycode(), event.modifiers() | InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER, event.repeat()));
         }
     }
 }

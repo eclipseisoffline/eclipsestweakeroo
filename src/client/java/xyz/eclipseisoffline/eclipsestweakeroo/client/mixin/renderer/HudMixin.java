@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -60,7 +59,7 @@ public abstract class HudMixin {
     public abstract Font getFont();
 
     @Inject(method = "extractCameraOverlays", at = @At("HEAD"), cancellable = true)
-    public void cancelOverlays(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo callbackInfo) {
+    public void cancelOverlays(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
         if (ToggleManager.enabled(EclipsesDisableConfig.DISABLE_OVERLAY_RENDER)) {
             callbackInfo.cancel();
         }
@@ -72,8 +71,9 @@ public abstract class HudMixin {
     }
 
     @Inject(method = "extractEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/effect/MobEffectInstance;isAmbient()Z"))
-    public void drawStatusText(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo callbackInfo,
-                               @Local(name = "instance") MobEffectInstance mobEffectInstance, @Local(name = "x") int x, @Local(name = "y") LocalIntRef y) {
+    public void drawStatusText(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo,
+                               @Local(name = "instance") MobEffectInstance mobEffectInstance,
+                               @Local(name = "x") int x, @Local(name = "y") LocalIntRef y) {
         if (ToggleManager.enabled(EclipsesTweaksConfig.TWEAK_STATUS_EFFECT)) {
             // Second row
             if (y.get() > 20) {

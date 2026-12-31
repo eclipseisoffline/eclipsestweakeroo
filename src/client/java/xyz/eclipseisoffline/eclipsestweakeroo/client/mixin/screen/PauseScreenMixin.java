@@ -48,7 +48,7 @@ public abstract class PauseScreenMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/PauseScreen;rendersNowPlayingToast()Z"))
-    public void renderCustomMusicToasts(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo callbackInfo) {
+    public void renderCustomMusicToasts(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
         for (int i = 0; i < musicToasts.size(); i++) {
             NowPlayingToastInstance toast = musicToasts.get(i);
 

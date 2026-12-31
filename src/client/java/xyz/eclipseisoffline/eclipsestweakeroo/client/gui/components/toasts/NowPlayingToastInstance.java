@@ -4,12 +4,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.ColorLerper;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.Nullable;
 
 // Same as NowPlayingToast, but allows showing any text component and is instanced, instead of using static variables to store music notes and the current song
@@ -22,7 +21,7 @@ public class NowPlayingToastInstance implements Toast {
     private static final int HEIGHT = 30;
     private static final int MUSIC_NOTES_SPACE = 30;
     private static final int VISIBILITY_DURATION = 5000;
-    private static final int TEXT_COLOR = DyeColor.LIGHT_GRAY.getTextColor();
+    private static final int TEXT_COLOR = -2894893;
     private static final long MUSIC_COLOR_CHANGE_FREQUENCY_MS = 25L;
 
     private final Component song;
@@ -53,8 +52,8 @@ public class NowPlayingToastInstance implements Toast {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, Font font, long fullyVisibleForMs) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NOW_PLAYING_BACKGROUND_SPRITE, 0, 0, width(), HEIGHT);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, MUSIC_NOTES_SPRITE, PADDING, PADDING, MUSIC_NOTES_SIZE, MUSIC_NOTES_SIZE, musicNoteColor);
+        graphics.blitSprite(GuiPipeline.TEXTURED, NOW_PLAYING_BACKGROUND_SPRITE, 0, 0, width(), HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, MUSIC_NOTES_SPRITE, PADDING, PADDING, MUSIC_NOTES_SIZE, MUSIC_NOTES_SIZE, musicNoteColor);
         graphics.text(font, song, MUSIC_NOTES_SPACE, 15 - 9 / 2, TEXT_COLOR);
     }
 
