@@ -1,1 +1,3 @@
 - Update to 26.4.
+- Fixed incompatibility issues with various ping display mods.
+- Fixed crash that occurred with `fastPlacementRotationFix` enabled.
