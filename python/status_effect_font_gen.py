@@ -3,7 +3,7 @@ import requests
 
 # This script queries the mob effect icons in the vanilla assets/minecraft/textures/mob_effect folder, and builds a font for them
 
-MINECRAFT_VERSION_COMMIT = "79962f2b091fb6213b425b277a8725d737f3def8" # 26.3
+MINECRAFT_VERSION_COMMIT = "0c6712ff450180308f696904d028a158418e45f8" # 26.4.1
 
 # Thanks Misode!
 STATUS_EFFECT_ICONS_QUERY = f"https://api.github.com/repos/misode/mcmeta/contents/assets/minecraft/textures/mob_effect?ref={MINECRAFT_VERSION_COMMIT}"
