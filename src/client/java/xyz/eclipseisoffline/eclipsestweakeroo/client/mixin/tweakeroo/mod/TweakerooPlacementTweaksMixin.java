@@ -105,7 +105,7 @@ public abstract class TweakerooPlacementTweaksMixin {
         if (EclipsesFixesConfig.FAST_PLACEMENT_ROTATION_FIX.getBooleanValue()) {
             return ScopedValue.where(ORIGINAL_BLOCK_PLACE_POS, posIn)
                     .where(ORIGINAL_BLOCK_PLACE_SIDE, sideIn)
-                    .call(() -> original.call(controller, player, world, posIn, sideIn, sideRotatedIn, playerYaw, hitVec, hand, hitPart, isFirstClick));
+                    .call(() -> original.call(controller, player, world, posIn, sideIn, sideRotatedIn, playerYaw, hitVec, hand, hitPart, isFirstClick, hitInside));
         }
         return original.call(controller, player, world, posIn, sideIn, sideRotatedIn, playerYaw, hitVec, hand, hitPart, isFirstClick, hitInside);
     }
