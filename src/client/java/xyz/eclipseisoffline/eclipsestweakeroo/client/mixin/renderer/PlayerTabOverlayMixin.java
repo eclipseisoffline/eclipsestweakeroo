@@ -1,5 +1,6 @@
 package xyz.eclipseisoffline.eclipsestweakeroo.client.mixin.renderer;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -136,7 +137,7 @@ public abstract class PlayerTabOverlayMixin {
         return scoreboardObjective;
     }
 
-    @ModifyConstant(method = "extractContents", constant = @Constant(intValue = 13))
+    @ModifyExpressionValue(method = "extractContents", at = @At(value = "CONSTANT", args = "intValue=13"))
     public int changePlayerListWidth(int constant) {
         if (ToggleManager.enabled(EclipsesTweaksConfig.TWEAK_PLAYER_LIST) && EclipsesGenericConfig.TWEAK_PLAYER_LIST_PING.getBooleanValue()) {
             return constant - 12; // Ping icon is 10 in width, margin is 3. We're keeping 1 pixel for margin
